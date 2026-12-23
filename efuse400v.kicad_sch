@@ -1,0 +1,1577 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "90df3114-0d29-59c3-a015-eb2b15241eb6")
+	(paper "A3")
+	(title_block
+		(title "400 V DC eFuse, overview")
+		(date "2026-12-22")
+		(rev "1.0")
+		(comment 1 "with deviations D1 to D23, listed in README.md")
+		(comment 2 "Capture of the Vishay reference design eFUSE_400V V1.0")
+		(comment 3 "Never built, never tested. No current rating.")
+		(comment 4 "400 V DC electronic fuse: 400 V DC nominal, never above 430 V DC")
+	)
+	(lib_symbols
+		(symbol "efuse400v:Fiducial"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "FID"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Fiducial"
+				(at 0 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Fiducial Marker"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Fiducial_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "efuse400v:MountingHole"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "H"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MountingHole"
+				(at 0 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Mounting Hole without connection"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MountingHole_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "Deviations D1 to D23 from the reference design are listed in README.md. No current is stated as a rating."
+		(exclude_from_sim no)
+		(at 30.48 250 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "061eb445-8047-59f4-bda2-58b5e54c3949")
+	)
+	(text "C19 to C22 and C26 to C29 (iso_supply). Power path: +HV_IN - TR1 to TR6 - GND_HV2 - R5 - SRC_B - TR7 to TR12 - +HV_OUT."
+		(exclude_from_sim no)
+		(at 30.48 247 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "0e461368-194f-5e6b-a650-bb37917d0603")
+	)
+	(text "LV: GND, AGND (open triangle), 12 V supply and control. Not earth."
+		(exclude_from_sim no)
+		(at 30.48 235 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "308fa707-9bc4-525f-92d3-fe0ec0fa850d")
+	)
+	(text "    INA_INP, ISNS_SUM, LDO_SET, MOC_N_IN, MOC_N_REF, MOC_P_IN, OC1_A, OC1_K, OC4_E, REF_3V3_HV2, SENSE_N,"
+		(exclude_from_sim no)
+		(at 238 188.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "41119933-4c22-50d7-abba-b87a77c48390")
+	)
+	(text "Current measurement\nand over-current detection"
+		(exclude_from_sim no)
+		(at 299.72 58.42 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "438a471b-259c-5630-98d7-b1d9fd25e02c")
+	)
+	(text "High-voltage nets (live, up to 430 V DC against each other or against LV)"
+		(exclude_from_sim no)
+		(at 238 172.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+				(color 220 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "44da7333-9471-5398-a84f-952c833e5124")
+	)
+	(text "HV1: GND_HV1 (orange, filled triangle) = terminal HV-. HV2: GND_HV2 (purple, filled triangle with bar) = sources of TR1 to TR6."
+		(exclude_from_sim no)
+		(at 30.48 238 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "4550737f-51f6-51b5-ab92-afbfc56f6341")
+	)
+	(text "The low-voltage side is NOT safely isolated from the high-voltage side. Treat every conductor on the board as live."
+		(exclude_from_sim no)
+		(at 30.48 230 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(bold yes)
+				(color 220 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "460305f2-0b9d-5a06-bc7a-0c8e35026579")
+	)
+	(text "200 kHz oscillator\nand isolated supplies"
+		(exclude_from_sim no)
+		(at 121.92 58.42 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "4a04aade-b9c7-50a7-8c89-55797218f48d")
+	)
+	(text "    VRECT_HV1"
+		(exclude_from_sim no)
+		(at 238 183.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4f3a1467-405a-51d0-af6e-b3a0fcd131d7")
+	)
+	(text "    SENSE_P, TMP05_PWM, VMID_HV2, VRECT_HV2, ~{MOC}"
+		(exclude_from_sim no)
+		(at 238 190.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "541446bd-fc5e-5229-9e76-bd635552c3ad")
+	)
+	(text "Domain HV2: +18V_HV2, +5V_HV2, AC2_A, AC2_B, CURRENT, GATE_DRV, GATE_PRELOAD, GATE_SW, GND_HV2, INA_INN,"
+		(exclude_from_sim no)
+		(at 238 185.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5435ddd3-5532-5189-bee7-6b4ed1301574")
+	)
+	(text "Power stage, gate drive\nand shunt amplifier"
+		(exclude_from_sim no)
+		(at 33.02 58.42 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "5f851315-3f72-5b23-8a34-a1c4ebb29e40")
+	)
+	(text "    LED1_K, LED2_K, LV_IN_BUF, LV_OUT_BUF, OC2_A, OC2_K, OC3_A, OC3_K, VDIV_IN, VDIV_OUT, VIN_SUM, VOUT_SUM,"
+		(exclude_from_sim no)
+		(at 238 180.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7435c885-f2ed-503b-adde-757cba12a234")
+	)
+	(text "Main path: +HV_IN, +HV_OUT, PRELOAD_D, SNUB_A, SNUB_B, SNUB_M, SRC_B"
+		(exclude_from_sim no)
+		(at 238 175.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "788827db-5be7-53c2-a70d-e28859db2be2")
+	)
+	(text "GND_HV1 and GND_HV2 are not earth and not the control ground. GND_HV2 sits near +HV_IN when the switch is on."
+		(exclude_from_sim no)
+		(at 30.48 241 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "a313b5bf-0471-541a-908d-d1f5e8131609")
+	)
+	(text "Sequencer\nand fault latches"
+		(exclude_from_sim no)
+		(at 33.02 121.92 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "b6ca0cd6-ab21-5fd3-924d-40c7bd702ab6")
+	)
+	(text "DANGER: 400 V DC nominal, 430 V DC maximum, never above. The insulation distances are drawn for 450 V; that is not a rating."
+		(exclude_from_sim no)
+		(at 30.48 226 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(bold yes)
+				(color 220 0 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "bad900ac-9cfc-580f-964c-f0137fafa534")
+	)
+	(text "Domain HV1: +5V_HV1, AC1_A, AC1_B, GND_HV1, HVIN_BLINK, HVIN_OSC, HVIN_TH, HVOUT_BLINK, HVOUT_OSC, HVOUT_TH,"
+		(exclude_from_sim no)
+		(at 238 177.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bd5992af-6d69-56c1-9538-3af969bf7d8e")
+	)
+	(text "Inside the barrier: ISO1_A, ISO1_B, ISO2_A, ISO2_B"
+		(exclude_from_sim no)
+		(at 238 193.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cf6c9b00-2a59-5191-a18c-5822d9810f5c")
+	)
+	(text "Parts across the isolation barrier (red line on the sheets): U14, U15, OC4 (power_stage); OC2, OC3 (voltage_sense); OC1 (current_sense);"
+		(exclude_from_sim no)
+		(at 30.48 244 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "d71016ce-9751-5104-993d-6b06f4edd0ca")
+	)
+	(text "12 V input\nand 5 V buck converter"
+		(exclude_from_sim no)
+		(at 210.82 121.92 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "e0ea3cbb-b189-5b79-86ed-3a95271293b8")
+	)
+	(text "Mounting holes and fiducials"
+		(exclude_from_sim no)
+		(at 30.48 172.72 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "f03037ad-726c-5b86-800a-de40d1e47fef")
+	)
+	(text "Voltage measurement, input\nand output"
+		(exclude_from_sim no)
+		(at 210.82 58.42 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "f745201d-ff53-5385-bdbd-e0450f157e87")
+	)
+	(text "Controller interface, ADC, DAC\nand indicators"
+		(exclude_from_sim no)
+		(at 121.92 121.92 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "fd21edea-5f91-5664-a9b4-88657bdb2a23")
+	)
+	(symbol
+		(lib_id "efuse400v:Fiducial")
+		(at 114.3 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "03ef1646-2a7c-546e-9d65-6db11d6200ed")
+		(property "Reference" "FID4"
+			(at 114.3 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 114.3 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fiducial:Fiducial_1mm_Mask2mm"
+			(at 114.3 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Fiducial Marker"
+			(at 114.3 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "efuse400v"
+				(path "/90df3114-0d29-59c3-a015-eb2b15241eb6"
+					(reference "FID4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "efuse400v:Fiducial")
+		(at 165.1 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "273e1b10-a3f7-5ad8-9ba1-f39c44f79367")
+		(property "Reference" "FID6"
+			(at 165.1 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 165.1 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fiducial:Fiducial_1mm_Mask2mm"
+			(at 165.1 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Fiducial Marker"
+			(at 165.1 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "efuse400v"
+				(path "/90df3114-0d29-59c3-a015-eb2b15241eb6"
+					(reference "FID6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "efuse400v:MountingHole")
+		(at 139.7 185.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "309cac6e-14eb-597c-9fc9-6fc994bdebc5")
+		(property "Reference" "H5"
+			(at 139.7 180.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3 isolated"
+			(at 139.7 190.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "efuse400v:MountingHole_3.2mm_M3_Isolated"
+			(at 139.7 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 139.7 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "efuse400v"
+				(path "/90df3114-0d29-59c3-a015-eb2b15241eb6"
+					(reference "H5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "efuse400v:MountingHole")
+		(at 114.3 185.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "3500c419-3f6f-5cdb-a64d-8fea668e890e")
+		(property "Reference" "H4"
+			(at 114.3 180.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3 isolated"
+			(at 114.3 190.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "efuse400v:MountingHole_3.2mm_M3_Isolated"
+			(at 114.3 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 114.3 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "efuse400v"
+				(path "/90df3114-0d29-59c3-a015-eb2b15241eb6"
+					(reference "H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "efuse400v:Fiducial")
+		(at 139.7 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3816d1c4-8a87-59f2-afa0-cd25d66303f2")
+		(property "Reference" "FID5"
+			(at 139.7 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 139.7 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fiducial:Fiducial_1mm_Mask2mm"
+			(at 139.7 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Fiducial Marker"
+			(at 139.7 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "efuse400v"
+				(path "/90df3114-0d29-59c3-a015-eb2b15241eb6"
+					(reference "FID5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "efuse400v:Fiducial")
+		(at 38.1 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3850ee3e-259b-5a43-a91c-99f2bd35610e")
+		(property "Reference" "FID1"
+			(at 38.1 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 38.1 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fiducial:Fiducial_1mm_Mask2mm"
+			(at 38.1 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Fiducial Marker"
+			(at 38.1 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "efuse400v"
+				(path "/90df3114-0d29-59c3-a015-eb2b15241eb6"
+					(reference "FID1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "efuse400v:Fiducial")
+		(at 63.5 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "72ffade5-03c5-55df-9ed4-0a8391e3dc0c")
+		(property "Reference" "FID2"
+			(at 63.5 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 63.5 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fiducial:Fiducial_1mm_Mask2mm"
+			(at 63.5 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 63.5 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Fiducial Marker"
+			(at 63.5 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "efuse400v"
+				(path "/90df3114-0d29-59c3-a015-eb2b15241eb6"
+					(reference "FID2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "efuse400v:Fiducial")
+		(at 88.9 208.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a287e606-d4f1-58dd-bb8e-e54b297690ee")
+		(property "Reference" "FID3"
+			(at 88.9 203.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fiducial"
+			(at 88.9 213.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fiducial:Fiducial_1mm_Mask2mm"
+			(at 88.9 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.9 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Fiducial Marker"
+			(at 88.9 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "efuse400v"
+				(path "/90df3114-0d29-59c3-a015-eb2b15241eb6"
+					(reference "FID3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "efuse400v:MountingHole")
+		(at 63.5 185.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "c6f394dd-e26a-5caa-b956-81c5c0e2bb84")
+		(property "Reference" "H2"
+			(at 63.5 180.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3 isolated"
+			(at 63.5 190.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "efuse400v:MountingHole_3.2mm_M3_Isolated"
+			(at 63.5 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 63.5 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 63.5 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "efuse400v"
+				(path "/90df3114-0d29-59c3-a015-eb2b15241eb6"
+					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "efuse400v:MountingHole")
+		(at 38.1 185.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "edb62ec1-e2ee-5758-9922-43b30f141654")
+		(property "Reference" "H1"
+			(at 38.1 180.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3 isolated"
+			(at 38.1 190.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "efuse400v:MountingHole_3.2mm_M3_Isolated"
+			(at 38.1 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 38.1 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "efuse400v"
+				(path "/90df3114-0d29-59c3-a015-eb2b15241eb6"
+					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "efuse400v:MountingHole")
+		(at 88.9 185.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "f95211b3-b34a-5829-bb2e-1687bbbea9be")
+		(property "Reference" "H3"
+			(at 88.9 180.3 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3 isolated"
+			(at 88.9 190.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "efuse400v:MountingHole_3.2mm_M3_Isolated"
+			(at 88.9 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 88.9 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 88.9 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "efuse400v"
+				(path "/90df3114-0d29-59c3-a015-eb2b15241eb6"
+					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet
+		(at 119.38 109.22)
+		(size 71.12 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "084effc5-c3c8-587d-bd84-2dda84c8d1ba")
+		(property "Sheetname" "interface"
+			(at 119.38 108.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "interface.kicad_sch"
+			(at 119.38 145.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "efuse400v"
+				(path "/90df3114-0d29-59c3-a015-eb2b15241eb6"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 208.28 45.72)
+		(size 71.12 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "548ab57d-a16e-5119-98e1-58e51145e583")
+		(property "Sheetname" "voltage_sense"
+			(at 208.28 45.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "voltage_sense.kicad_sch"
+			(at 208.28 81.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "efuse400v"
+				(path "/90df3114-0d29-59c3-a015-eb2b15241eb6"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 109.22)
+		(size 71.12 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "646fe74e-f7ce-58ea-b228-30c5d979de3b")
+		(property "Sheetname" "logic"
+			(at 30.48 108.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "logic.kicad_sch"
+			(at 30.48 145.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "efuse400v"
+				(path "/90df3114-0d29-59c3-a015-eb2b15241eb6"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 297.18 45.72)
+		(size 71.12 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "8318b05e-bd55-5231-a961-cdad5fbd0667")
+		(property "Sheetname" "current_sense"
+			(at 297.18 45.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "current_sense.kicad_sch"
+			(at 297.18 81.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "efuse400v"
+				(path "/90df3114-0d29-59c3-a015-eb2b15241eb6"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 45.72)
+		(size 71.12 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9cc1b01f-cbc9-547d-9215-968794e6ff94")
+		(property "Sheetname" "power_stage"
+			(at 30.48 45.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power_stage.kicad_sch"
+			(at 30.48 81.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "efuse400v"
+				(path "/90df3114-0d29-59c3-a015-eb2b15241eb6"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 119.38 45.72)
+		(size 71.12 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "c8f83dcc-2b4a-589b-a1a1-8f69c8a20d48")
+		(property "Sheetname" "iso_supply"
+			(at 119.38 45.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "iso_supply.kicad_sch"
+			(at 119.38 81.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "efuse400v"
+				(path "/90df3114-0d29-59c3-a015-eb2b15241eb6"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 208.28 109.22)
+		(size 71.12 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "cc019747-19a1-56d8-85f1-cbfd6e6d9baa")
+		(property "Sheetname" "supply"
+			(at 208.28 108.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "supply.kicad_sch"
+			(at 208.28 145.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "efuse400v"
+				(path "/90df3114-0d29-59c3-a015-eb2b15241eb6"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

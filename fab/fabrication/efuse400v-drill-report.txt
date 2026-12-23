@@ -1,0 +1,32 @@
+Drill report for efuse400v.kicad_pcb
+Created on 2026-12-23T00:16:38
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  In1.Cu                    in1
+    L3 :  In2.Cu                    in2
+    L4 :  B.Cu                      back
+
+
+Drill file 'efuse400v-PTH.drl' contains
+    plated through holes:
+    =============================================================
+    T1  0.300mm  0.0118"  (1577 holes))
+    T2  0.400mm  0.0157"  (88 holes))
+    T3  0.700mm  0.0276"  (13 holes))
+    T4  1.100mm  0.0433"  (14 holes))
+    T5  1.200mm  0.0472"  (11 holes))
+    T6  1.475mm  0.0581"  (36 holes))
+    T7  2.200mm  0.0866"  (2 holes))
+
+    Total plated holes count 1741
+
+
+Drill file 'efuse400v-NPTH.drl' contains
+    unplated through holes:
+    =============================================================
+    T1  1.200mm  0.0472"  (8 holes))
+    T2  3.200mm  0.1260"  (5 holes))
+
+    Total unplated holes count 13

@@ -1,0 +1,97 @@
+(version 1)
+
+# Insulation rules, IEC 60664-1, 450 V DC, pollution degree 2, FR-4 material group IIIa, up to 2000 m.
+# Every rule is conditional: an unconditional clearance rule would override the clearances of the zones.
+# Board minimums (track, gap, hole, edge, mask web) are in the board setup. The board has no slots or grooves.
+# 
+# A net without a class would escape the insulation rules: report it.
+(rule "net without class"
+	(constraint assertion "A.NetName == '' || !A.hasNetclass('Default')")
+	(condition "A.Type != 'Footprint' && A.NetName != ''"))
+
+# Lands of one fine-pitch part (0.5 mm pitch): 0.15 mm, the limit of the process for 70 um copper.
+# This rule stands before the insulation rules, which take precedence over it.
+(rule "lands of one part"
+	(constraint clearance (min 0.15mm))
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent"))
+
+# Low voltage to hazardous voltage: basic insulation. Creepage 4.5 mm (Table F.5, 450 V).
+# Clearance 3.0 mm (Table F.2, 4 kV impulse). Copper areas keep 4.5 mm, because the zone filler follows the
+# clearance only and does not know the creepage rule.
+(rule "barrier creepage"
+	(constraint creepage (min 4.5mm))
+	(condition "(A.hasNetclass('LV_SIG') || A.hasNetclass('LV_PWR') || A.hasNetclass('LV_GND')) && (B.hasNetclass('HV_IN') || B.hasNetclass('HV_OUT') || B.hasNetclass('HV_PRE') || B.hasNetclass('HV_SNUB') || B.hasNetclass('HV1_SIG') || B.hasNetclass('HV1_PWR') || B.hasNetclass('HV1_GND') || B.hasNetclass('HV2_SIG') || B.hasNetclass('HV2_PWR') || B.hasNetclass('HV2_GATE') || B.hasNetclass('HV2_SRC'))"))
+
+(rule "barrier clearance"
+	(constraint clearance (min 3.0mm))
+	(condition "(A.hasNetclass('LV_SIG') || A.hasNetclass('LV_PWR') || A.hasNetclass('LV_GND')) && (B.hasNetclass('HV_IN') || B.hasNetclass('HV_OUT') || B.hasNetclass('HV_PRE') || B.hasNetclass('HV_SNUB') || B.hasNetclass('HV1_SIG') || B.hasNetclass('HV1_PWR') || B.hasNetclass('HV1_GND') || B.hasNetclass('HV2_SIG') || B.hasNetclass('HV2_PWR') || B.hasNetclass('HV2_GATE') || B.hasNetclass('HV2_SRC'))"))
+
+(rule "barrier zones"
+	(constraint clearance (min 4.5mm))
+	(condition "(A.hasNetclass('LV_SIG') || A.hasNetclass('LV_PWR') || A.hasNetclass('LV_GND')) && (B.hasNetclass('HV_IN') || B.hasNetclass('HV_OUT') || B.hasNetclass('HV_PRE') || B.hasNetclass('HV_SNUB') || B.hasNetclass('HV1_SIG') || B.hasNetclass('HV1_PWR') || B.hasNetclass('HV1_GND') || B.hasNetclass('HV2_SIG') || B.hasNetclass('HV2_PWR') || B.hasNetclass('HV2_GATE') || B.hasNetclass('HV2_SRC')) && (A.Type == 'Zone' || B.Type == 'Zone')"))
+
+# Midpoints of the coupling capacitors: 2.25 mm to each side, 4.5 mm in total across the barrier.
+(rule "barrier midpoint"
+	(constraint creepage (min 2.25mm))
+	(constraint clearance (min 2.25mm))
+	(condition "(A.hasNetclass('ISO_FLT')) && (B.hasNetclass('LV_SIG') || B.hasNetclass('LV_PWR') || B.hasNetclass('LV_GND') || B.hasNetclass('HV_IN') || B.hasNetclass('HV_OUT') || B.hasNetclass('HV_PRE') || B.hasNetclass('HV_SNUB') || B.hasNetclass('HV1_SIG') || B.hasNetclass('HV1_PWR') || B.hasNetclass('HV1_GND') || B.hasNetclass('HV2_SIG') || B.hasNetclass('HV2_PWR') || B.hasNetclass('HV2_GATE') || B.hasNetclass('HV2_SRC'))"))
+
+(rule "barrier midpoint between supplies"
+	(constraint creepage (min 2.25mm))
+	(constraint clearance (min 2.25mm))
+	(condition "A.NetName == '/iso_supply/ISO1_*' && B.NetName == '/iso_supply/ISO2_*'"))
+
+# Between the hazardous potentials: functional insulation, 2.25 mm (Table F.5, printed wiring, 450 V).
+(rule "functional input"
+	(constraint creepage (min 2.25mm))
+	(constraint clearance (min 2.25mm))
+	(condition "(A.hasNetclass('HV_IN')) && (B.hasNetclass('HV_OUT') || B.hasNetclass('HV_PRE') || B.hasNetclass('HV_SNUB') || B.hasNetclass('HV1_SIG') || B.hasNetclass('HV1_PWR') || B.hasNetclass('HV1_GND') || B.hasNetclass('HV2_SIG') || B.hasNetclass('HV2_PWR') || B.hasNetclass('HV2_GATE') || B.hasNetclass('HV2_SRC'))"))
+
+(rule "functional output"
+	(constraint creepage (min 2.25mm))
+	(constraint clearance (min 2.25mm))
+	(condition "(A.hasNetclass('HV_OUT')) && (B.hasNetclass('HV_PRE') || B.hasNetclass('HV_SNUB') || B.hasNetclass('HV1_SIG') || B.hasNetclass('HV1_PWR') || B.hasNetclass('HV1_GND') || B.hasNetclass('HV2_SIG') || B.hasNetclass('HV2_PWR') || B.hasNetclass('HV2_GATE') || B.hasNetclass('HV2_SRC'))"))
+
+(rule "functional pre-load"
+	(constraint creepage (min 2.25mm))
+	(constraint clearance (min 2.25mm))
+	(condition "(A.hasNetclass('HV_PRE')) && (B.hasNetclass('HV_SNUB') || B.hasNetclass('HV1_SIG') || B.hasNetclass('HV1_PWR') || B.hasNetclass('HV1_GND') || B.hasNetclass('HV2_SIG') || B.hasNetclass('HV2_PWR') || B.hasNetclass('HV2_GATE') || B.hasNetclass('HV2_SRC'))"))
+
+(rule "functional snubber"
+	(constraint creepage (min 2.25mm))
+	(constraint clearance (min 2.25mm))
+	(condition "(A.hasNetclass('HV_SNUB')) && (B.hasNetclass('HV1_SIG') || B.hasNetclass('HV1_PWR') || B.hasNetclass('HV1_GND') || B.hasNetclass('HV2_SIG') || B.hasNetclass('HV2_PWR') || B.hasNetclass('HV2_GATE') || B.hasNetclass('HV2_SRC'))"))
+
+(rule "functional HV ground"
+	(constraint creepage (min 2.25mm))
+	(constraint clearance (min 2.25mm))
+	(condition "(A.hasNetclass('HV1_SIG') || A.hasNetclass('HV1_PWR') || A.hasNetclass('HV1_GND')) && (B.hasNetclass('HV2_SIG') || B.hasNetclass('HV2_PWR') || B.hasNetclass('HV2_GATE') || B.hasNetclass('HV2_SRC'))"))
+
+# Layers above each other: the areas HV_SIDE and LV_SIDE are rule areas drawn on all copper layers.
+(rule "low voltage on the HV side"
+	(constraint disallow track via zone)
+	(condition "(A.hasNetclass('LV_SIG') || A.hasNetclass('LV_PWR') || A.hasNetclass('LV_GND')) && A.intersectsArea('HV_SIDE')"))
+
+(rule "hazardous voltage on the LV side"
+	(constraint disallow track via zone)
+	(condition "(A.hasNetclass('HV_IN') || A.hasNetclass('HV_OUT') || A.hasNetclass('HV_PRE') || A.hasNetclass('HV_SNUB') || A.hasNetclass('HV1_SIG') || A.hasNetclass('HV1_PWR') || A.hasNetclass('HV1_GND') || A.hasNetclass('HV2_SIG') || A.hasNetclass('HV2_PWR') || A.hasNetclass('HV2_GATE') || A.hasNetclass('HV2_SRC')) && A.intersectsArea('LV_SIDE')"))
+
+# Hazardous copper: 1.0 mm to the board edge (insulating enclosure required); mounting holes 2.9 mm to the hole wall (4.5 mm from the axis,
+# outside an M3 head), with screws and spacers of insulating material.
+(rule "HV to board edge"
+	(constraint edge_clearance (min 1.0mm))
+	(condition "(A.hasNetclass('HV_IN') || A.hasNetclass('HV_OUT') || A.hasNetclass('HV_PRE') || A.hasNetclass('HV_SNUB')) && B.Layer == 'Edge.Cuts'"))
+
+(rule "HV to mounting hole"
+	(constraint hole_clearance (min 2.9mm))
+	(constraint physical_hole_clearance (min 2.9mm))
+	(condition "A.memberOfFootprint('H*') && (B.hasNetclass('HV_IN') || B.hasNetclass('HV_OUT') || B.hasNetclass('HV_PRE') || B.hasNetclass('HV_SNUB') || B.hasNetclass('HV1_SIG') || B.hasNetclass('HV1_PWR') || B.hasNetclass('HV1_GND') || B.hasNetclass('HV2_SIG') || B.hasNetclass('HV2_PWR') || B.hasNetclass('HV2_GATE') || B.hasNetclass('HV2_SRC'))"))
+
+# Fabrication, 70 um copper: component holes.
+(rule "component hole ring"
+	(constraint annular_width (min 0.2mm))
+	(condition "A.Type == 'Pad'"))
+
+(rule "component hole spacing"
+	(constraint hole_to_hole (min 0.45mm))
+	(condition "A.Type == 'Pad' && B.Type == 'Pad'"))

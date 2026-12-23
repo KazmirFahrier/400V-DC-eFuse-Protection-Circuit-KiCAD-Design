@@ -1,0 +1,195 @@
+EFUSE400V ASSEMBLY NOTES
+========================
+
+Board        400 V DC eFuse r1.0
+Data issue   1, 2026-12-23
+Project      https://github.com/KazmirFahrier/400V-DC-eFuse-Protection-Circuit-KiCAD-Design
+
+DANGER. This board is designed for 400 V DC, 430 V DC maximum. That voltage can kill. The
+design has never been built or tested, and its 12 V side is NOT safely isolated from the
+high-voltage side. Do not connect high voltage to it for an assembly test.
+
+Leave no flux, solder balls or cut leads in the areas without copper: they are
+the insulation.
+
+
+1. FILES
+
+  efuse400v-bom.csv               bill of materials: 98 lines, 348 parts to fit.
+                            Columns:
+                            Reference, Qty, Value, Footprint, Manufacturer, MPN, Description.
+                            Every line has a manufacturer part number.
+  efuse400v-top-pos.csv           placement, top side: 52 rows
+  efuse400v-bottom-pos.csv        placement, bottom side: 302 rows
+  efuse400v-assembly-drawing.pdf  reference designators, orientation and these notes
+  efuse400v-F_Paste.gtp           solder paste, top
+  efuse400v-B_Paste.gbp           solder paste, bottom
+  efuse400v-Edge_Cuts.gm1         board outline
+  efuse400v-assembly-notes.txt    this file
+
+  THE ASSEMBLY DRAWING IS THE BINDING REFERENCE FOR DESIGNATORS AND ORIENTATION. 160 of
+  the 348 fitted parts have no designator on the board.
+
+  The fabrication archive (efuse400v-fabrication.zip) holds the bare-board data.
+
+
+2. PLACEMENT DATA
+
+  Columns: Ref, Val, Package, PosX, PosY, Rot, Side. Millimetres and degrees.
+  Origin: the bottom left corner of the board, the same as in the Gerber and drill files.
+  X runs to the right and Y upwards. Both files use the view from the top side: the X of
+  bottom-side parts is not mirrored.
+  Rotation, top side: counter-clockwise in degrees, seen from the top.
+  Rotation, bottom side: flip the footprint top to bottom, about the X axis, then turn it
+  counter-clockwise as seen from the TOP.
+  Example: D3, rotation 0: cathode at the low X. D1, rotation 180: cathode at the high X.
+  PosX and PosY are the origin of the footprint. It is not the centre of the body for R4 (the
+  body centre is 2.50 mm lower in X), TR13 (0.95 mm lower in X) and the through-hole parts
+  ST1, ST2, ST6, ST7, T1 and T2.
+  Check the orientation of polarised parts against the drawing.
+  The two files list the 348 parts of the BOM and the 6 fiducials.
+
+
+3. WHAT IS FITTED
+
+  - Parts: 49 on the top, 299 on the bottom.
+  - Fiducials: three on the top, three on the bottom.
+  - Not fitted: C41, R74, R77. They are in neither the BOM nor the placement files.
+  - No part: test points TP1 to TP13 and XTP1 to XTP13, solder jumper JP1 (leave open), net
+    tie NT1, mounting holes H1 to H5.
+  - Not used in the numbering: R3, D2, D4, U45 to U50.
+
+
+4. ORDER OF ASSEMBLY
+
+  Solder alloy and workmanship class are agreed with the order; these notes assume lead-free
+  solder, SAC305 or equal, and IPC-A-610 class 2.
+
+  The board comes as a single board without rails. The fiducials lie 2.0 mm to 2.2 mm from the
+  board edge, and parts lie close to the edge: use a carrier. If you need rails, tell us before
+  the boards are ordered. After soldering, ST6 and ST7 stand out up to 5.1 mm over the right
+  edge and ST1 and ST2 13.1 mm over the top edge.
+
+  1. Surface-mount parts, reflow. Both sides carry SMD parts: the bottom side first,
+     then the top side with TR1 to TR12 and R5. SW1 and SW2 allow 260 C for 5 s at most.
+  2. Through-hole parts, soldered by hand or selectively:
+       ST1, ST2   4 mm sockets
+                  The four locating pins of each socket (eight in all) look like metal in
+                  the maker's photographs. They sit in unplated holes: do not solder them,
+                  and treat them as live in any test with voltage. They stand out 1.8 mm
+                  to 2.8 mm on the bottom side.
+       ST6        3-pin terminal, 3.81 mm
+       ST7        14-pin box header, 2.54 mm
+       T1, T2     push buttons, 12 mm
+  3. Clean the board, let it dry completely and inspect it under magnification. No conformal
+     coating is specified, and a coating does not replace the distances.
+     No residue may stay under the parts that cross the insulation: U14,
+     U15, OC1 to OC4 and C19 to C22, C26 to C29. Clean also under R6 and R7 (430 V,
+     50 MOhm) and between the tab and the leads of TR1 to TR13.
+  4. Press in ST3, ST4 and ST5, last of all.
+
+
+5. PRESS-FIT TERMINALS ST3, ST4, ST5
+
+  - ST3 (+HV_IN) and ST5 (+HV_OUT): Wuerth 7464000, red. ST4 (HV-, the negative line, not
+    earth): 7464100. Check the part number against the legend before pressing: they do not come
+    out again undamaged.
+  - DO NOT SOLDER THEM. Wave and reflow soldering is not allowed for these parts. No solder
+    may be in the holes before pressing.
+  - Support the board from below, close around the pins, so that it does not bend. The FETs
+    next to the terminals must not take the load.
+  - Press straight and in one movement until the housing sits flat on the board. Force and
+    speed as in the manufacturer's press-fit instructions. Ask him for them before pressing.
+  - C1 and C2 (1 kV ceramic) stand 0.75 mm from the body of ST5 and are already soldered. ST2
+    is 0.95 mm from ST4. The press tool must clear them, and the board must not bend there.
+    Afterwards inspect C1, C2, R1 and R2 for cracks.
+  - Remove any swarf that was pushed out of the holes.
+
+
+6. POLARITY AND ORIENTATION
+
+  - Diodes: the band is the cathode, pin 1. On the high-voltage side check D1 and D3 twice:
+    cathode to +HV_IN (D3) and to +HV_OUT (D1).
+  - D5 to D7: the band is at the narrow terminal, on the small land.
+  - D24 (BAS70-04) and D26, D27 (BAS70-06) look alike. Do not mix them.
+  - U15 (Si8620BD) is in the wide SOIC-16 package. The narrow type Si8620BB is not a
+    replacement: its insulation distance is too small.
+  - C11 is a tantalum capacitor, 33 uF 35 V. The band is the positive pole.
+  - LEDs: pin 1 is the cathode. LED1, LED2 and LED6 to LED9 are red, LED3 and LED5
+    green, LED4 yellow.
+  - The drawing marks pin 1 or the cathode of every polarised part: a cut corner or a circle at
+    pin 1, a bar for the cathode. C11: cut corners at the positive pole.
+  - ICs and optocouplers: pin 1 is also marked on the legend. The SOIC-8 parts have many
+    different types: check the marking.
+  - R6 AND R7 (CDMV2512 VOLTAGE DIVIDERS): ELEMENT SIDE UP, away from the board. They have
+    three terminals: the one wide end is pin 1, the bar in the drawing.
+  - N1 (resistor array): any of its two orientations is correct.
+  - SW1, SW2: set to 0 before delivery.
+
+
+7. SPECIAL POINTS
+
+  - TR1 to TR12 (TOLL) and R4 (TO-263): large metal tabs on 70 um copper. The board
+    needs a longer preheat than its size suggests. No part may exceed 260 C.
+  - Voids under the tabs of TR1 to TR12 raise their temperature. X-ray of the first boards
+    is recommended.
+  - The metal tab of R4 is not connected to its resistor, but solder it: it carries the heat.
+  - R5 (shunt, 0.1 mOhm): solder the full area of both pads. The two small pads are the sense
+    connections. Solder must not bridge them to the large pads.
+  - U36 (MLP55-27L): several separate pads under the body. Check by X-ray.
+  - Between the lands of U3, U19, U26, U31, U32, U33, U36, U38, U43 the mask web may be
+    missing: inspect for solder bridges.
+  - The bottom side under TR1 to TR12 stays free of parts, solder and labels: the designer
+    may mount a heat sink with an insulating pad there. In local coordinates, from the top
+    left corner and seen from the top: area for the PAD x 5 to 89 mm, y 24 to 62 mm. The metal
+    may cover only x 9.5 to 84.5 mm, y 28.5 to 57.5 mm (calculated), so that the pad stands out
+    4.5 mm on every side: 4.5 mm creepage at the edges, for a working voltage of 450 V DC.
+    Connect the heat sink to protective earth AND treat it as live. Without protective earth
+    the insulation is not sufficient. The pins of ST1 to ST5 stand out on this side and must
+    not touch the pad or the heat sink.
+  - H1 to H5: use screws, washers and spacers of insulating material only: high-voltage copper
+    lies close to H1, H2 and H3 and 1.0 mm from the board edge. H5: screw head of 6 mm or less,
+    ST7 is close to it. H1: a screw head of 6 mm reaches into the pad area above: cut the pad
+    out there. The metal may then begin at y 29.6 mm at the earliest near H1.
+  - Do not place glue dots, labels or solder in the areas without copper.
+  - Moisture sensitivity (J-STD-020): OC4 is level 3, U6 is level 2, OC1 to OC3 and TR1 to TR12
+    are level 1. For all other parts the label on the bag applies.
+
+
+8. STENCIL
+
+  The paste files give the apertures. Suggested thickness: 0.12 mm.
+  The fiducials, the test points and the press-fit holes have no paste.
+
+
+9. TEST AFTER ASSEMBLY (LOW VOLTAGE ONLY)
+
+  - Resistance between the terminals ST3, ST4 and ST5 with the board unpowered: no short.
+  - 12 V DC on ST6 (pin 2 positive, pins 1 and 3 ground), current limit 0.5 A: LED3 lights,
+    TP1 shows 4.9 V +/- 0.2 V against TP8.
+  - Supply for this test: 12.0 V to 12.6 V (rule), never above 15 V (datasheet of U20).
+  - THE ASSEMBLER MAKES NO INSULATION OR HIGH-VOLTAGE TEST. The coupling capacitors across the
+    barrier (C19 to C22, C26 to C29) are rated for 1 kV each (datasheet), and a usual test
+    voltage destroys them.
+  - For the designer: barrier test with at most 1000 V DC for 60 s, once per board. All pins of
+    ST6 and ST7 joined against ST3, ST4, ST5 and XTP3 joined. Never between ST3, ST4 and ST5:
+    D1 and D3 conduct from 485 V (datasheet). The voltage is the rating of one capacitor, the
+    time is a rule. Raise the voltage from zero within about 10 s, current limited to 1 mA.
+    More than 10 uA after 60 s, or a rising current, is a failure (rules).
+    THE BARRIER STAYS CHARGED TO THE TEST VOLTAGE: lower it to zero, then join the two groups
+    for 10 s through 10 kOhm or more, rated 1000 V DC, and measure between them before you
+    touch the board or remove the links.
+    The test finds gross faults. It does not prove basic insulation, does not
+    show the 4 kV impulse level, says nothing about ageing, and does not find a single shorted
+    coupling capacitor: measure each of them with an ohmmeter before and after. After a
+    passed test the low-voltage side is still hazardous. Details: docs/design-notes.md.
+  - After any test with voltage between the terminals: disconnect and lock the source first,
+    and also a load that has its own voltage.
+    The leads of the discharge resistor are live, and touching them can kill. Discharge ST3 to
+    ST4 and ST5 to ST4 with 10 kOhm, 25 W, rated 500 V DC or more (rule). Leave it on for at
+    least three times 20 ms per uF. Then measure ST3 to ST4, ST5 to ST4, XTP3 to ST4 and ST4
+    to the ground of the control side, and again after one minute. Do not touch the board
+    unless every reading is below 10 V DC (rule).
+  - Do not adjust P1, P2 and P3. Mark the board with a label outside the areas without copper:
+    NOT TESTED - NOT CALIBRATED - STAYS CHARGED AFTER SWITCHING OFF. Further tests are for the
+    designer.

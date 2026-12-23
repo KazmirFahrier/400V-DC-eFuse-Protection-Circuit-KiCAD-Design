@@ -1,0 +1,208 @@
+EFUSE400V FABRICATION NOTES
+===========================
+
+Board        400 V DC eFuse r1.0
+Data issue   1, 2026-12-23
+Project      https://github.com/KazmirFahrier/400V-DC-eFuse-Protection-Circuit-KiCAD-Design
+
+This archive is complete for bare-board fabrication. Sections 1 to 4 say what to build.
+Sections 5 and 6 answer the questions this board usually raises. Section 7 lists the six
+points we ask you to confirm.
+
+This board is designed for up to 430 V DC and high current
+(reference figure 100 A, not a rating). Spacings and copper weight are part of
+its function. Do not change them without asking.
+
+
+1. REQUIREMENTS
+
+  Outline               90 x 150 mm, rectangle, no cut-outs, routed
+  Copper layers         4
+  Finished thickness    1.6 mm +/- 10 %
+  Base material         FR-4, Tg 150 C or higher, comparative tracking index (CTI)
+                        175 or higher. The insulation distances assume it: please confirm.
+  Finished copper       70 UM (2 OZ) ON ALL FOUR LAYERS, INNER LAYERS INCLUDED
+  Smallest track / gap  0.2 / 0.15 mm
+  Smallest hole         0.3 mm; smallest via pad 0.6 mm
+  Vias                  through vias only
+  Copper in the holes   25 um minimum in all plated holes and vias. This is more than the usual
+                        average of 18 um: the vias carry current. Please confirm.
+                        Press-fit holes: see section 4.
+  ALL VIAS              FILLED WITH RESIN AND CAPPED, IPC-4761 TYPE VII. See section 4.
+                        Vias outside solder lands are also covered with solder mask. At a
+                        few vias next to pads a part of the ring lies in the opening of the
+                        pad; the holes are filled.
+  PRESS-FIT HOLES       36 HOLES OF ST3, ST4 AND ST5: FINISHED 1.475 +/- 0.05 mm.
+                        See section 4.
+  Surface finish        ENIG. Do not replace it with HASL: the press-fit holes are
+                        specified for a chemical surface. Your standard nickel and gold
+                        thickness.
+  Solder mask           green, both sides
+  Legend                white, both sides
+  Impedance             not controlled
+  Electrical test       100 %, netlist efuse400v.d356 supplied
+  Workmanship           IPC-A-600 class 2
+  Panel                 Deliver single boards. If you panelise, use tab routing, no V-score.
+                        Tabs only at the edges of the low-voltage part: left and
+                        bottom edge, Y 0 to 50 mm.
+
+
+2. FILES
+
+  Layer  File
+  1      efuse400v-F_Cu.gtl           copper, top: power, ground areas, signals
+  2      efuse400v-In1_Cu.g1          copper: power, ground planes, gate and sense tracks
+  3      efuse400v-In2_Cu.g2          copper: power, 5 V planes
+  4      efuse400v-B_Cu.gbl           copper, bottom: power, ground areas, signals
+         efuse400v-F_Mask.gts         solder mask openings, top
+         efuse400v-B_Mask.gbs         solder mask openings, bottom
+         efuse400v-F_Silkscreen.gto   legend, top
+         efuse400v-B_Silkscreen.gbo   legend, bottom
+         efuse400v-F_Paste.gtp        solder paste, top (for the stencil only)
+         efuse400v-B_Paste.gbp        solder paste, bottom (for the stencil only)
+         efuse400v-Edge_Cuts.gm1      board outline; the centre of the line is the board edge
+         efuse400v-PTH.drl            plated holes
+         efuse400v-NPTH.drl           non-plated holes
+         efuse400v-drill-report.txt   hole counts by size
+         efuse400v.d356               IPC-D-356 netlist
+         efuse400v-job.gbrjob         Gerber job file: layer list and stackup, machine readable
+         efuse400v-fab-drawing.pdf    these notes and the drill maps
+         efuse400v-fab-notes.txt      this file
+
+  Mind the extensions of the inner layers: .g1 is layer 2 and .g2 is layer 3.
+
+  Gerber files: RS-274X, millimetres, 4.6 format. Copper, legend and paste are positive;
+  the mask files show the openings. File attributes are written as comments (G04), so
+  the files contain no X2 commands.
+  Drill files: Excellon, millimetres, decimal point, absolute coordinates.
+  Sizes are finished sizes.
+  All files share one origin, the bottom left corner of the board. X runs to the right and
+  Y upwards, so the board lies between X 0 and 90 and between Y 0 and 150.
+  The Gerber and drill files are the master. The job file differs in two points, and these
+  notes hold: it gives the size with the width of the outline line (90.1 x 150.1 mm; the board
+  is 90 x 150 mm), and it gives a general gap of 0.20 mm (the smallest gap is 0.15 mm).
+  For any other difference please ask.
+
+
+3. STACKUP
+
+  Layer 1   70 um copper   power copper, ground areas, signals
+            prepreg, 0.20 mm, at least two sheets
+  Layer 2   70 um copper   power copper, ground planes, gate and sense tracks
+            core, 0.90 mm
+  Layer 3   70 um copper   power copper, 5 V planes
+            prepreg, 0.20 mm, at least two sheets
+  Layer 4   70 um copper   power copper, ground areas, signals
+
+  This is the stackup the design assumes. It is a requirement, not a standard stackup of a
+  fabricator: PLEASE CONFIRM IT, OR PROPOSE YOURS BEFORE PRODUCTION. Each dielectric must be at
+  least 0.20 mm thick after pressing: choose a nominal value with reserve. The finished
+  thickness must stay in its tolerance. Use at least two sheets of prepreg between copper
+  layers: they insulate nets that differ by 430 V, and their resin must fill the gaps in 70 um
+  copper.
+
+
+4. HOLES
+
+  Plated, file efuse400v-PTH.drl:
+
+    0.30  mm     1577   vias, FILLED AND CAPPED, see below
+    0.40  mm       88   vias, FILLED AND CAPPED, see below
+    0.70  mm       13   test points TP1 to TP13
+    1.10  mm       14   pads of ST7
+    1.20  mm       11   pads of ST6, T1, T2
+    1.475 mm       36   PRESS-FIT, ST3 to ST5: drill 1.60, finished 1.475 +/- 0.05 mm, see
+                        below
+    2.20  mm        2   pads of ST1, ST2
+
+  Vias: fill all 1665 vias of 0.30 mm and 0.40 mm with non-conductive resin, plate them over
+  and make them flat (IPC-4761 type VII). 635 of them lie in the lands of power parts and
+  would drain the solder. Do not fill any hole of 0.70 mm or more, the press-fit holes
+  least of all.
+
+  Press-fit holes, for the terminals ST3, ST4 and ST5 (Wuerth 7464000, 7464100, 7464000):
+
+    Number                36, in three groups of 12 (3 x 4, pitch 2.54 mm)
+    Drill tool            1.60 mm, tolerance +0 / -0.03 mm
+    Copper in the hole    25 um minimum, 60 um maximum
+    Finished diameter     1.475 +/- 0.05 mm, measured after plating and surface finish
+    Surface in the hole   chemical finish (here ENIG). For HASL the maker asks another size.
+    Annular ring          0.10 mm minimum
+    Filler, solder mask   none in the holes, and no solder
+
+  THE FINISHED DIAMETER DECIDES. With a hole of 1.60 mm it needs about 38 um to 60 um of
+  copper, with 1.57 mm about 23 um to 60 um (calculated). 25 um alone is not enough in a hole
+  of 1.60 mm.
+
+  A STANDARD PLATED-HOLE TOLERANCE DOES NOT MEET THIS SPECIFICATION. Use your press-fit
+  process, or ask before you start production.
+
+  Please measure these holes and state the result in the inspection report.
+
+  Non-plated, file efuse400v-NPTH.drl:
+
+    1.20  mm        8   locating pins of ST1, ST2
+    3.20  mm        5   mounting holes H1 to H5
+
+  There are no slots.
+
+  Copper is at least 0.60 mm from the wall of every non-plated hole.
+  The non-plated holes may be drilled after plating.
+  Your standard tolerances apply to all holes other than the press-fit holes.
+
+
+5. FEATURES AT THE LIMIT OF THE PROCESS
+
+  Solder mask webs of 0.15 mm between the lands of U3, U19, U26, U31, U32, U33, U36, U38,
+  U43. If your minimum at 70 um copper is wider, leave these webs out. Copper areas have 48
+  narrow notches in copper of one net, see section 6. There are 13 track steps with a notch
+  of 0.20 mm to 0.22 mm between copper of one net. You may fill them. On the published
+  limit, without reserve: copper gap on the outer layers 0.15 mm, gap between SMD pads 0.15
+  mm, legend text height 1 mm, legend text lines 0.15 mm. Smallest copper gap: 0.15 mm. No
+  other feature is below the limits published for 70 um copper.
+
+
+6. ANSWERS TO THE USUAL QUESTIONS
+
+  - The nets AGND and GND are joined once, on purpose, by the net tie NT1 on the bottom copper
+    at X 75.1, Y 14.0 (from the bottom left corner, as in the Gerber files). The netlist
+    lists them as two nets, so a comparison reports one short between them. This is correct. Do
+    not
+    cut it. Any other short is a fault.
+  - The bottom copper file defines one aperture of zero size at NT1. It draws nothing.
+  - Drill size of the 0.30 mm and 0.40 mm via holes: your choice, up to 0.05 mm larger.
+  - Drill size of the press-fit holes: 1.60 mm, tolerance +0 / -0.03 mm. See section 4.
+  - Unused inner-layer pads of vias may be removed. Do not remove inner-layer pads of the
+    press-fit holes.
+  - Solder mask openings are drawn at the size of the pads, without enlargement.
+    You may resize them for your registration, as long as tracks next to pads stay
+    covered. Mask webs narrower than your minimum may be removed.
+  - One mask opening on the bottom spans the two lands of the solder jumper JP1. This is
+    intended.
+  - Do not open the solder mask over vias or over the power copper. Only pads are open.
+  - The legend is already clipped at the solder mask openings.
+  - Copper areas have 48 narrow notches (about 0.07 mm to 0.15 mm wide) between copper of
+    the SAME net. You may fill them. Apart from the notches at
+    track steps named in section 5, this is the only copper you may add.
+  - Wide areas without copper run across the board and around the high-voltage parts. They
+    are the insulation of the board. DO NOT ADD COPPER THIEVING, BALANCING COPPER,
+    TEARDROPS, TOOLING HOLES OR TEST COUPONS INSIDE THE OUTLINE.
+  - Copper is not balanced between the board halves. Bow and twist up to 0.75 % is accepted.
+  - Your etch compensation for 70 um copper may be applied, as long as the finished gaps
+    are not smaller than drawn.
+  - Your date code, UL mark and logo may go on the bottom legend of the low-voltage part,
+    clear of the pads, or be left out. Nothing may be added in copper.
+  - Outline tolerance +/- 0.2 mm.
+  - There is no edge plating, castellated hole, gold finger, countersink, back-drilling
+    or peelable mask.
+
+
+7. PLEASE CONFIRM BEFORE PRODUCTION
+
+  1. Stackup of section 3 with 70 um copper on all four layers, or your proposal.
+  2. Base material: Tg 150 C or higher and CTI 175 or higher.
+  3. Copper in the holes: 25 um minimum.
+  4. All 1665 vias filled with resin and capped, on a 4-layer board.
+  5. The 36 press-fit holes: drill 1.60 mm +0 / -0.03 mm, finished 1.475 +/- 0.05 mm,
+     copper up to 60 um, not filled.
+  6. Solder mask webs of 0.15 mm: printed or left out.
