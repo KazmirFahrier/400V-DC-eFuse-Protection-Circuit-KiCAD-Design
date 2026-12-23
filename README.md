@@ -145,7 +145,7 @@ The bill of materials in `fab/assembly/` gives a manufacturer and a part number 
 
 Open `efuse400v.kicad_pro` with KiCad 10.0 or newer. All symbols and footprints are embedded in the schematic and board files. The project library lies beside them and is found automatically; only the footprint of the fiducials comes from the library that KiCad installs.
 
-The project library contains symbols and changed copies of footprints from the official KiCad libraries, the work of the KiCad library contributors. In the copies the legend lines were moved and the designator on the fabrication layer was placed inside the body.
+The project library contains symbols and changed copies of footprints from the official KiCad libraries, the work of the KiCad library contributors. In the copies the legend lines were moved and the designator on the fabrication layer was placed inside the body. The KiCad libraries are licensed under CC-BY-SA 4.0 with an exception for designs that use them (https://www.kicad.org/libraries/license/); the items in the project library that were copied from them remain under that licence.
 
 ## Fabrication status
 
