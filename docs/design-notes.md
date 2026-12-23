@@ -354,8 +354,7 @@ The creepage on the body of a part depends on the material group of the part, th
 - **The low-voltage side must therefore be treated as hazardous** wherever it can be touched. Connect it to protective earth and also place it behind additional insulation. Class Y capacitors would be needed to claim basic insulation.
 - Each isolated supply couples 100 nF across the barrier. A 450 V step of the source node moves 45 uC (10 mJ) into the low-voltage ground.
 
-**How the rules were tested.** They were run in KiCad 10.0.6 on a test board with pads at known distances. The rules reported the pair that was
-too close and stayed silent for the sufficient one. The test board is not part of this repository; the table gives the distances needed to repeat the test.
+**How the rules were tested.** They were run in KiCad 10.0.6 on a test board with pads at known distances. The rules reported the pair that was too close and stayed silent for the sufficient one. The test board is not part of this repository; the table gives the distances needed to repeat the test.
 
 | Case | Distance | Limit | Result |
 |---|---|---|---|

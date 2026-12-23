@@ -2,7 +2,7 @@ EFUSE400V FABRICATION NOTES
 ===========================
 
 Board        400 V DC eFuse r1.0
-Data issue   1, 2026-12-23
+Data issue   2, 2026-12-23
 Project      https://github.com/KazmirFahrier/400V-DC-eFuse-Protection-Circuit-KiCAD-Design
 
 This archive is complete for bare-board fabrication. Sections 1 to 4 say what to build.
@@ -44,7 +44,7 @@ its function. Do not change them without asking.
   Workmanship           IPC-A-600 class 2
   Panel                 Deliver single boards. If you panelise, use tab routing, no V-score.
                         Tabs only at the edges of the low-voltage part: left and
-                        bottom edge, Y 0 to 50 mm.
+                        bottom edge, Y 0 to 40 mm.
 
 
 2. FILES
@@ -166,9 +166,8 @@ its function. Do not change them without asking.
 
   - The nets AGND and GND are joined once, on purpose, by the net tie NT1 on the bottom copper
     at X 75.1, Y 14.0 (from the bottom left corner, as in the Gerber files). The netlist
-    lists them as two nets, so a comparison reports one short between them. This is correct. Do
-    not
-    cut it. Any other short is a fault.
+    lists them as two nets, so a comparison reports one short between them.
+    This is correct. DO NOT CUT IT. Any other short is a fault.
   - The bottom copper file defines one aperture of zero size at NT1. It draws nothing.
   - Drill size of the 0.30 mm and 0.40 mm via holes: your choice, up to 0.05 mm larger.
   - Drill size of the press-fit holes: 1.60 mm, tolerance +0 / -0.03 mm. See section 4.

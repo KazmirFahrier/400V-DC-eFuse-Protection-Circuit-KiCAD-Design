@@ -169,7 +169,7 @@ The schematic was compared with the reference drawings sheet by sheet; what diff
 
 Three more checks were made on the fabrication data itself. [fab/README.md](fab/README.md) has the figures.
 
-- The nets rebuilt from the Gerber and drill files alone match the IPC-D-356 netlist: 2876 test points on 239 nets, no net split, no unintended joint.
+- The nets rebuilt from the Gerber and drill files alone match the IPC-D-356 netlist: 2876 test points: 2870 on 239 nets and the six fiducials without a net, no net split, no unintended joint.
 - The checks a fabricator runs on incoming data (gaps, copper width, annular rings, hole and edge clearances, solder mask, legend, paste): no gap between different nets and no copper width below the design minimums. Some values are tighter than the published limits of the fabricator checked: solder mask webs between the lands of small parts, and narrow notches between copper of one net. [fab/README.md](fab/README.md) lists them.
 - Different plots of the same board agree: with and without aperture macros and X2 attributes, 11 of 11 layers.
 

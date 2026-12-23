@@ -2,7 +2,7 @@ EFUSE400V ASSEMBLY NOTES
 ========================
 
 Board        400 V DC eFuse r1.0
-Data issue   1, 2026-12-23
+Data issue   2, 2026-12-23
 Project      https://github.com/KazmirFahrier/400V-DC-eFuse-Protection-Circuit-KiCAD-Design
 
 DANGER. This board is designed for 400 V DC, 430 V DC maximum. That voltage can kill. The
@@ -187,8 +187,9 @@ the insulation.
     and also a load that has its own voltage.
     The leads of the discharge resistor are live, and touching them can kill. Discharge ST3 to
     ST4 and ST5 to ST4 with 10 kOhm, 25 W, rated 500 V DC or more (rule). Leave it on for at
-    least three times 20 ms per uF. Then measure ST3 to ST4, ST5 to ST4, XTP3 to ST4 and ST4
-    to the ground of the control side, and again after one minute. Do not touch the board
+    least three times 20 ms per uF. Then measure ST3 to ST4, ST5 to ST4, ST3 to ST5, XTP3 to
+    ST4, and ST4 to the ground of the control side and to protective earth, and again after
+    one minute. Test the meter on a known voltage before and after. Do not touch the board
     unless every reading is below 10 V DC (rule).
   - Do not adjust P1, P2 and P3. Mark the board with a label outside the areas without copper:
     NOT TESTED - NOT CALIBRATED - STAYS CHARGED AFTER SWITCHING OFF. Further tests are for the

@@ -1,6 +1,8 @@
 # 400 V DC eFuse r1.0: fabrication and assembly data
 
-Data issue 1, generated on 2026-12-23 with KiCad 10.0.6 from `efuse400v.kicad_pcb` and `efuse400v.kicad_sch` in this repository.
+Data issue 2, generated on 2026-12-23 with KiCad 10.0.6 from `efuse400v.kicad_pcb` and `efuse400v.kicad_sch` in this repository.
+
+Changed against data issue 1: only texts in the fabrication and assembly notes, as text and in the drawings (area for break-off tabs, voltage check after a discharge, sentence on the net tie NT1), and in this file. The Gerber, drill, netlist, job, BOM and placement files are the same as in issue 1.
 
 > **DANGER: 400 V DC CAN KILL. THIS BOARD HAS NEVER BEEN BUILT OR TESTED.**
 > - The control side (12 V, buttons, switches, header) is **NOT safely isolated** from the 400 V side. Treat it as live; connect it to protective earth and also cover it with additional insulation.
@@ -87,7 +89,7 @@ The Gerber files are RS-274X in mm. Their attributes are written as comments, so
 
 **1. Design rules.** KiCad 10.0.6 with the zones refilled: 0 errors, 0 unconnected items, 0 differences between board and schematic. The rules include the creepage and clearance values between the voltage domains, see the [design notes](../docs/design-notes.md#insulation-co-ordination). A second refill leaves the board file unchanged. Checks that are off in the project, by default in KiCad 10 or because they do not concern fabrication: `footprint_filters_mismatch`, `track_not_centered_on_via`, `tuning_profile_track_geometries`. Switched on in a copy, they report 10 x `track_not_centered_on_via`. Warnings: 0.
 
-**2. The Gerber files carry the netlist.** The nets were rebuilt from the 4 copper Gerber files and the plated drill file alone, with a Gerber reader that is independent of KiCad, and compared with the IPC-D-356 netlist: 2876 test points on 239 nets.
+**2. The Gerber files carry the netlist.** The nets were rebuilt from the 4 copper Gerber files and the plated drill file alone, with a Gerber reader that is independent of KiCad, and compared with the IPC-D-356 netlist: 2876 test points: 2870 on 239 nets and the six fiducials without a net.
 
 - Split nets: none.
 - Joined nets: `AGND and GND`. The schematic intends one joint, the net tie NT1 between `AGND` and `GND`.
